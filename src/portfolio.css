@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Mono&display=swap');
+
+:root {
+    --bg-black: #050505;
+    --card-bg: #0c0c0e;
+    --primary-yellow: #ffcc00; /* Your theme color */
+    --text-white: #ffffff;
+    --text-dim: #b0b0b0;
+    --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- Main Section Setup --- */
+.portfolio-section {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the header and grid */
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Header Section --- */
+.header {
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 50px;
+    background-color: transparent;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+      background-color: transparent;
+}
+
+.header h1 span {
+    color: var(--primary-yellow);
+    text-shadow: 0 0 30px rgba(255, 204, 0, 0.15);
+      background-color: transparent;
+}
+
+.header p {
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+      background-color: transparent;
+}
+
+/* --- Centered Action Button --- */
+.btn-main {
+    background: transparent;
+    color: var(--primary-yellow);
+    border: 1px solid var(--primary-yellow);
+    padding: 14px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    font-size: 1rem;
+    display: inline-block;
+}
+
+.btn-main:hover {
+    background: var(--primary-yellow);
+    color: var(--bg-black);
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
+    transform: translateY(-3px);
+}
+
+/* --- The Grid --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px; 
+    perspective: 2000px; /* Essential for 3D effect */
+    margin-top: 20px;
+}
+
+/* --- 3D Card Styling --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 20px;
+    transition: var(--transition);
+    transform-style: preserve-3d; /* Allows nested elements to be 3D */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.card:hover {
+    /* 3D tilt effect */
+    transform: rotateX(10deg) rotateY(-5deg) translateY(-15px);
+    border-color: var(--primary-yellow);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* --- Image Styling --- */
+.card-img {
+    width: 100%;
+    height: 260px;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 10px;
+    pointer-events: none; /* Helps with hover stability */
+}
+
+/* Standard background placeholders if images aren't passed via props */
+.img-1 { background-image: url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=600'); }
+.img-2 { background-image: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=600'); }
+.img-3 { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600'); }
+
+/* --- Card Content (Fixed background block issue) --- */
+.card-content {
+    background: transparent !important; /* Removes dark block from screenshot */
+    width: 100%;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-content h3 {
+    font-family: 'Space Mono', monospace; /* The "Tech" look */
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--text-white);
+    background: transparent;
+}
+
+.card-content p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    background: transparent;
+}
+
+/* --- Yellow Tag --- */
+.tag {
+    display: inline-block;
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    padding: 7px 24px;
+    border-radius: 40px;
+    color: var(--primary-yellow);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: transparent;
+    transition: 0.3s ease;
+}
+.video-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.video-grid video {
+  border-radius: 10px;
+  cursor: pointer;
+}
+.card:hover .tag {
+    background: rgba(255, 204, 0, 0.1);
+    border-color: var(--primary-yellow);
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1100px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 850px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 { font-size: 2.5rem; }
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+}

@@ -1,0 +1,18 @@
+/* In index.css or App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background: #0d0c0a;
+  background-color: #0d0c0a;
+}
+html {
+  scroll-behavior: smooth;
+}

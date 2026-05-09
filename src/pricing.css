@@ -1,0 +1,227 @@
+/* --- Variables & Reset --- */
+:root {
+    --accent: #ffd400;
+    --bg-dark: #0a0a0a;
+    --card-bg: #111111;
+    --border: #222222;
+    --text-muted: #888888;
+    --font-main: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    margin: 0;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* --- Header Section --- */
+.pricing { 
+    /* Fluid padding: scales between 2rem and 6rem based on screen size */
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+}
+
+.pricing-label {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.pricing-label::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.pricing h1 {
+    /* Responsive font-size: never smaller than 32px, scales to 80px */
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 1;
+    align-items: center;
+}
+
+.pricing h1 span { 
+    color: var(--accent);
+}
+
+.pricing p {
+    color: var(--text-muted);
+
+    line-height: 1.6;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    margin-top: 1.5rem;
+    text-align: center;
+    
+}
+
+/* --- Pricing Grid --- */
+.grid {
+    display: grid;
+    /* Auto-fit handles the responsiveness automatically */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 30px;
+    padding: 0 clamp(1.5rem, 5vw, 4rem) 5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Card Styling --- */
+.pricing-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: clamp(30px, 5vw, 50px);
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    position: relative;
+    border-radius: 20px;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Attractive Hover Effect */
+.pricing-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 212, 0, 0.1);
+}
+
+.pricing-card.highlight { 
+    border: 2px solid var(--accent);
+    background: linear-gradient(145deg, #111111 0%, #1a1a00 100%);
+}
+
+/* Badge Fix */
+.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--accent);
+    color: black;
+    font-weight: 900;
+    padding: 8px 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-radius: 0 18px 0 18px;
+}
+
+.plan-title {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+/* Responsive Price */
+.price {
+    font-size: clamp(3.5rem, 5vw, 5rem);
+    font-weight: 900;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+.price span { 
+    font-size: 1.5rem; 
+    margin-top: 10px; 
+    margin-right: 4px;
+}
+
+.sub-text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 15px 0 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* --- Features --- */
+.features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+    flex-grow: 1;
+}
+
+.features li {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.included { color: #eee; }
+.excluded { color: #444; text-decoration: line-through; }
+
+.included::before { 
+    content: "✓"; 
+    color: var(--accent); 
+    font-weight: bold;
+}
+
+/* --- Buttons --- */
+.btn {
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 18px 30px;
+    border: 2px solid var(--accent);
+    color: white;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    margin-top: auto;
+}
+
+.btn-main {
+    background: var(--accent);
+    color: black;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    border-color: white;
+    transform: scale(1.02);
+}
+
+.btn-main:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* --- Media Queries for Fine Tuning --- */
+@media (max-width: 768px) {
+    .pricing {
+        text-align: center;
+    }
+    .pricing-label {
+        justify-content: center;
+    }
+    .pricing-label::before { display: none; }
+    
+    .grid {
+        padding: 0 1.5rem 4rem;
+    }
+}

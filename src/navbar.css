@@ -1,0 +1,207 @@
+.navbar {
+  display: flex;
+  justify-content: center;
+  /* Removed padding-top to stick to the very top */
+  position: sticky;
+  top: 0;
+  width: 100%; /* Ensure it spans the full width */
+  z-index: 1000;
+  /* Optional: Add a slight backdrop blur if you want a glass effect when scrolling */
+  backdrop-filter: blur(5px); 
+}
+.nav-items {
+  display: flex;
+  align-items: center;
+  /* Adjust width to 100% if you want it edge-to-edge, 
+     or keep it at 80%-90% for the 'floating' look shown in your screenshot */
+  width: 90%; 
+  padding: 15px 40px;
+  background: rgba(34, 31, 31, 0.95); /* Slightly transparent looks better over the grid */
+  border-radius: 0 0 15px 15px; /* Rounded only at the bottom for a top-docked look */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* Changed shadow to be more subtle and dark */
+  position: relative;
+  margin-top: 0;
+}
+.nav-items h1 {
+  flex: 1;
+  font-size: 1.1rem;
+  color: #f1f505;
+  margin: 0;
+  white-space: nowrap;
+  background-color: transparent;
+}
+
+.nav-items .links-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 2;
+  gap: 30px; /* Reduced gap slightly for better fit */
+  margin-left: 0; /* Removed the massive 15rem margin which pushes links off-center */
+  background-color: transparent;
+}
+.nav-items::after {
+  content: "";
+  flex: 1;
+}
+
+.nav-items a {
+  text-decoration: none;
+  color: #bbb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  background-color: transparent;
+}
+
+.nav-items a:hover {
+  color: #fff;
+}
+
+.btn-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  margin-left: 10rem;
+  background-color: transparent;
+}
+
+.hire-btn {
+  color: #ffffff !important;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-size: 2rem;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.3s;
+  margin-left: 2rem;
+}
+
+.hire-btn:hover {
+  transform: scale(1.55);
+  background-color: rgb(209, 212, 17);
+}
+
+/* ── Hamburger toggle (hidden on desktop) ── */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: auto;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #bbb;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ── Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  .nav-items {
+    width: 90%;
+    padding: 16px 24px;
+  }
+
+  .nav-items .links-container {
+    gap: 24px;
+    margin-left: 4rem;
+  }
+
+  .btn-container {
+    margin-left: 2rem;
+  }
+
+  .hire-btn {
+    font-size: 1.4rem;
+    padding: 8px 16px;
+  }
+}
+
+/* ── Large mobile / small tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+  .navbar {
+    padding-top: 8px;
+  }
+
+  .nav-items {
+    width: 92%;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    border-radius: 8px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Hide links + button by default on mobile */
+  .nav-items .links-container,
+  .btn-container {
+    display: none;
+    width: 100%;
+    margin: 0;
+    flex: unset;
+  }
+
+  /* When the nav is open, show them */
+  .nav-items.open .links-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 12px;
+  }
+
+  .nav-items.open .btn-container {
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: 8px;
+  }
+
+  .nav-items::after {
+    display: none;
+  }
+
+  .hire-btn {
+    font-size: 1.1rem;
+    padding: 8px 18px;
+    margin-left: 0;
+  }
+}
+
+/* ── Small mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+  .nav-items {
+    width: 95%;
+    padding: 12px 16px;
+  }
+
+  .nav-items h1 {
+    font-size: 0.95rem;
+  }
+
+  .nav-items.open .links-container {
+    gap: 14px;
+  }
+
+  .nav-items a {
+    font-size: 0.85rem;
+  }
+
+  .hire-btn {
+    font-size: 1rem;
+    padding: 7px 14px;
+  }
+}

@@ -1,0 +1,141 @@
+
+:root {
+
+    --text-white: #ffffff;
+    --accent-yellow: #facc15;
+    --border-gray: #1a1a1a;
+    --icon-bg: #0e0e0e;
+}
+
+/* Full Page Container */
+#faq {
+    color: var(--text-white);
+    min-height: 100vh; /* Ensures it takes at least the full height of the screen */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers content vertically if there are few items */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header Styling - Matching Screenshot from 2026-05-09 10-38-11.png */
+.faq-header {
+    border-left: 4px solid var(--accent-yellow);
+    padding-left: 25px;
+    margin-bottom: 60px;
+}
+
+.faq-header span:first-child {
+    color: var(--accent-yellow);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.faq-header h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive font size */
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.faq-header h1 span {
+    color: var(--accent-yellow);
+}
+
+/* Grid Layout - 2 Columns */
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* Details/Accordion Styling */
+details {
+    border: 1px solid var(--border-gray);
+    background-color: transparent;
+    width: 100%;
+}
+
+details[open] {
+    border-color: #333;
+    background-color: #0a0a0a;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ffcc00;
+}
+
+/* Remove default triangle */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Square Icon Box */
+summary .icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #222;
+    background-color: var(--icon-bg);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Prevents icon from squishing */
+}
+
+/* Plus Sign */
+summary .icon::before,
+summary .icon::after {
+    content: '';
+    position: absolute;
+    background-color: var(--accent-yellow);
+    transition: 0.3s transform ease;
+}
+
+summary .icon::before {
+    width: 12px;
+    height: 2px;
+}
+
+summary .icon::after {
+    width: 2px;
+    height: 12px;
+}
+
+details[open] summary .icon::after {
+    transform: rotate(90deg);
+    opacity: 0;
+}
+
+/* Answer Content */
+.content {
+    padding: 0 30px 30px 30px;
+    color: #999;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Responsive Fixes */
+@media (max-width: 1024px) {
+    .faq-grid {
+        grid-template-columns: 1fr; /* Single column on tablets/mobile */
+    }
+    
+    #faq {
+        padding: 60px 5%;
+    }
+}

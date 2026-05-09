@@ -1,0 +1,150 @@
+/* faq.css */
+
+:root {
+  --primary-yellow: #f5c518;
+}
+
+.cr-section {
+  background-color: #1c1b1b;
+  padding: 80px 20px; /* Reduced side padding to prevent squishing */
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  width: 100%;
+  box-sizing: border-box; /* Ensures padding doesn't add to width */
+  overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+.cr-container {
+  max-width: 1200px; /* Limits width so it doesn't stretch too far on big screens */
+  margin: 0 auto;
+}
+
+.cr-subtitle {
+  color: var(--primary-yellow);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-title {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 60px;
+  line-height: 1.1;
+}
+
+.cr-title span {
+  color: var(--primary-yellow);
+}
+
+/* Grid: Fixed the right-side cutoff */
+.cr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* Responsive Grid breakpoints */
+@media (max-width: 1024px) {
+  .cr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .cr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card: Fixed the height issue */
+.cr-card {
+  background: #242424; /* Added a slightly lighter bg for depth */
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  /* Removed height: 30vh; -> This was causing your cutoff */
+  min-height: 250px; 
+  height: 100%; 
+  box-sizing: border-box;
+}
+
+.cr-card:hover {
+  border-color: var(--primary-yellow);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(245, 197, 24, 0.2);
+}
+
+/* Quote Icon */
+.cr-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 60px;
+  color: #333;
+  font-family: Georgia, serif;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.cr-stars {
+  color: var(--primary-yellow);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.cr-text {
+  color: #ccc;
+  font-size: 15px;
+  line-height: 1.6;
+  flex-grow: 1; /* Pushes the user info to the bottom */
+  margin-bottom: 20px;
+}
+
+.cr-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto; /* Ensures user info sticks to bottom */
+}
+
+.cr-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--primary-yellow);
+  color: #111;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cr-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.cr-role {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}

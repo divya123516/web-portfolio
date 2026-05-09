@@ -1,0 +1,494 @@
+/* =========================================
+   ROOT
+========================================= */
+
+:root {
+  --yellow: #ffcc00;
+  --bg: #0f0f0f;
+  --surface: #161616;
+  --surface-light: #1d1d1d;
+  --text: #f5f5f5;
+  --muted: #8b8b8b;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================
+   WRAPPER
+========================================= */
+
+.pmt-wrapper {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 80px 24px;
+
+  display: flex;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 204, 0, 0.08),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(255, 204, 0, 0.05),
+      transparent 20%
+    ),
+    var(--bg);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.pmt-container {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pmt-header-block {
+  margin-bottom: 70px;
+}
+
+/* Overline */
+
+.pmt-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--yellow);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  margin-bottom: 20px;
+}
+
+.pmt-overline::before {
+  content: "";
+
+  width: 35px;
+  height: 2px;
+
+  background: var(--yellow);
+
+  border-radius: 999px;
+}
+
+/* Main Title */
+
+.pmt-main-title {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+
+  line-height: 0.95;
+  letter-spacing: -2px;
+
+  text-transform: uppercase;
+  font-weight: 900;
+
+  margin-bottom: 22px;
+
+  color: white;
+}
+
+.pmt-accent {
+  color: var(--yellow);
+
+  text-shadow:
+    0 0 20px rgba(255,204,0,0.25);
+}
+
+/* Description */
+
+.pmt-description {
+  max-width: 650px;
+
+  color: var(--muted);
+
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.pmt-options-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 28px;
+
+  margin-bottom: 60px;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.pmt-card-item {
+  position: relative;
+
+  background:
+    linear-gradient(
+      145deg,
+      #171717,
+      #111111
+    );
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 24px;
+
+  padding: 45px 32px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  cursor: pointer;
+}
+
+/* Top Glow */
+
+.pmt-card-item::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255,204,0,0.08),
+      transparent 35%
+    );
+
+  opacity: 0;
+
+  transition: 0.35s ease;
+}
+
+/* Hover */
+
+.pmt-card-item:hover {
+  transform:
+    translateY(-10px)
+    scale(1.02);
+
+  border-color:
+    rgba(255,204,0,0.4);
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.5),
+    0 0 35px rgba(255,204,0,0.08);
+}
+
+.pmt-card-item:hover::before {
+  opacity: 1;
+}
+
+/* Icon */
+
+.pmt-card-icon {
+  font-size: 52px;
+
+  margin-bottom: 28px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Label */
+
+.pmt-card-label {
+  color: var(--yellow);
+
+  font-size: 1.2rem;
+  font-weight: 800;
+
+  margin-bottom: 16px;
+
+  letter-spacing: 1px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Text */
+
+.pmt-card-text {
+  color: #8a8a8a;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  position: relative;
+  z-index: 2;
+
+  transition: 0.3s ease;
+}
+
+.pmt-card-item:hover .pmt-card-text {
+  color: #c9c9c9;
+}
+
+/* =========================================
+   SECURITY BAR
+========================================= */
+
+.pmt-security-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 26px 30px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #151515,
+      #0f0f0f
+    );
+
+  border:
+    1px solid rgba(255,204,0,0.08);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+/* Lock Icon */
+
+.pmt-lock-icon {
+  font-size: 32px;
+  color: var(--yellow);
+}
+
+/* Security Text */
+
+.pmt-security-text {
+  color: #9b9b9b;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   FAB BUTTON
+========================================= */
+
+.pmt-fab-button {
+  position: fixed;
+
+  bottom: 30px;
+  right: 30px;
+
+  width: 68px;
+  height: 68px;
+
+  border-radius: 50%;
+
+  background: var(--yellow);
+  color: black;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  z-index: 1000;
+
+  box-shadow:
+    0 15px 35px rgba(255,204,0,0.28);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pmt-fab-button:hover {
+  transform:
+    scale(1.08)
+    rotate(90deg);
+
+  box-shadow:
+    0 20px 45px rgba(255,204,0,0.38);
+}
+
+/* =========================================
+   COLORS
+========================================= */
+
+.pmt-color-gold {
+  color: #ffcc00;
+}
+
+.pmt-color-blue {
+  color: #0070ba;
+}
+
+.pmt-color-white {
+  color: #ffffff;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+  .pmt-wrapper {
+    padding: 70px 20px;
+  }
+
+  .pmt-options-grid {
+    gap: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .pmt-wrapper {
+    padding: 60px 18px;
+  }
+
+  .pmt-header-block {
+    text-align: center;
+  }
+
+  .pmt-overline {
+    justify-content: center;
+  }
+
+  .pmt-main-title {
+    font-size: 2.5rem;
+
+    line-height: 1;
+  }
+
+  .pmt-description {
+    font-size: 0.96rem;
+
+    margin-inline: auto;
+  }
+
+  .pmt-options-grid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .pmt-card-item {
+    padding: 38px 24px;
+  }
+
+  .pmt-security-bar {
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+  .pmt-fab-button {
+    width: 60px;
+    height: 60px;
+
+    bottom: 22px;
+    right: 22px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .pmt-wrapper {
+    padding: 50px 16px;
+  }
+
+  .pmt-main-title {
+    font-size: 2rem;
+  }
+
+  .pmt-description {
+    font-size: 0.9rem;
+  }
+
+  .pmt-card-item {
+    border-radius: 20px;
+
+    padding: 32px 22px;
+  }
+
+  .pmt-card-icon {
+    font-size: 44px;
+  }
+
+  .pmt-card-label {
+    font-size: 1.05rem;
+  }
+
+  .pmt-card-text {
+    font-size: 0.88rem;
+  }
+
+  .pmt-security-bar {
+    padding: 22px 18px;
+  }
+}
