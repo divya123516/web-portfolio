@@ -1,94 +1,222 @@
+/* =========================================
+   NAVBAR — Glass Futuristic Design
+========================================= */
+
 .navbar {
   display: flex;
   justify-content: center;
-  /* Removed padding-top to stick to the very top */
-  position: sticky;
-  top: 0;
-  width: 100%; /* Ensure it spans the full width */
   z-index: 1000;
-  /* Optional: Add a slight backdrop blur if you want a glass effect when scrolling */
-  backdrop-filter: blur(5px); 
+  padding-bottom: 0.5rem;
+  background: rgba(10, 10, 8, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 212, 0, 0.08);
+  box-shadow:
+    0 4px 0 rgba(240, 239, 239, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
+
+
+/* =========================================
+   NAV INNER CONTAINER
+========================================= */
 .nav-items {
   display: flex;
   align-items: center;
-  /* Adjust width to 100% if you want it edge-to-edge, 
-     or keep it at 80%-90% for the 'floating' look shown in your screenshot */
-  width: 90%; 
-  padding: 15px 40px;
-  background: rgba(34, 31, 31, 0.95); /* Slightly transparent looks better over the grid */
-  border-radius: 0 0 15px 15px; /* Rounded only at the bottom for a top-docked look */
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* Changed shadow to be more subtle and dark */
+  width: 92%;
+  max-width: 1300px;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 212, 0, 0.1);
+  border-radius: 14px;
   position: relative;
-  margin-top: 0;
-}
-.nav-items h1 {
-  flex: 1;
-  font-size: 1.1rem;
-  color: #f1f505;
-  margin: 0;
-  white-space: nowrap;
-  background-color: transparent;
+  /* Inner glass card */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 24px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.3s ease;
 }
 
+.nav-items:hover {
+  border-color: rgba(255, 212, 0, 0.2);
+}
+
+/* Corner accent dots */
+.nav-items::before,
+.nav-items::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 212, 0, 0.5);
+}
+
+.nav-items::before {
+  top: -2.5px;
+  left: 20px;
+}
+
+.nav-items::after {
+  top: -2.5px;
+  right: 20px;
+}
+
+/* =========================================
+   LOGO / BRAND
+========================================= */
+.nav-items h1 {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffd400;
+  margin: 0;
+  white-space: nowrap;
+  background: transparent;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  /* Gold text glow */
+  text-shadow: 0 0 20px rgba(255, 212, 0, 0.4);
+  transition: text-shadow 0.3s ease;
+}
+
+.nav-items h1:hover {
+  text-shadow: 0 0 30px rgba(255, 212, 0, 0.7);
+}
+
+/* =========================================
+   LINKS
+========================================= */
 .nav-items .links-container {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 2;
-  gap: 30px; /* Reduced gap slightly for better fit */
-  margin-left: 0; /* Removed the massive 15rem margin which pushes links off-center */
-  background-color: transparent;
-}
-.nav-items::after {
-  content: "";
-  flex: 1;
+  gap: 6px;
+  background: transparent;
 }
 
 .nav-items a {
   text-decoration: none;
-  color: #bbb;
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
   font-weight: 500;
-  transition: color 0.3s ease;
-  background-color: transparent;
+  letter-spacing: 0.5px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: transparent;
+  position: relative;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+/* Animated underline */
+.nav-items a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 1.5px;
+  background: #ffd400;
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-items a:hover {
-  color: #fff;
+  color: #ffffff;
+  background: rgba(255, 212, 0, 0.07);
 }
 
+.nav-items a:hover::after {
+  width: 60%;
+}
+
+/* Active link */
+.nav-items a.active {
+  color: #ffd400;
+  background: rgba(255, 212, 0, 0.1);
+}
+
+.nav-items a.active::after {
+  width: 60%;
+}
+
+/* =========================================
+   CTA BUTTON CONTAINER
+========================================= */
 .btn-container {
   flex: 1;
   display: flex;
   justify-content: flex-end;
-  margin-left: 10rem;
-  background-color: transparent;
+  background: transparent;
 }
 
+/* =========================================
+   HIRE BUTTON
+========================================= */
 .hire-btn {
-  color: #ffffff !important;
+  color: #0a0a0a !important;
+  background: #ffd400;
   padding: 10px 22px;
-  border-radius: 4px;
-  font-size: 2rem;
-  font-weight: 900;
+  border-radius: 8px;
+  font-size: 0.82rem !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: transform 0.2s, background 0.3s;
-  margin-left: 2rem;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow:
+    0 0 0 0 rgba(255, 212, 0, 0),
+    0 4px 14px rgba(255, 212, 0, 0.3);
+}
+
+/* Shine sweep on hover */
+.hire-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
 }
 
 .hire-btn:hover {
-  transform: scale(1.55);
-  background-color: rgb(209, 212, 17);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 20px rgba(255, 212, 0, 0.5),
+    0 8px 24px rgba(255, 212, 0, 0.25);
 }
 
-/* ── Hamburger toggle (hidden on desktop) ── */
+.hire-btn:hover::before {
+  left: 130%;
+}
+
+.hire-btn:active {
+  transform: translateY(0px);
+}
+
+/* =========================================
+   HAMBURGER TOGGLE
+========================================= */
 .nav-toggle {
   display: none;
   flex-direction: column;
   justify-content: space-between;
   width: 24px;
-  height: 18px;
+  height: 17px;
   cursor: pointer;
   background: transparent;
   border: none;
@@ -100,88 +228,114 @@
   display: block;
   height: 2px;
   width: 100%;
-  background: #bbb;
+  background: rgba(255, 255, 255, 0.7);
   border-radius: 2px;
   transition: all 0.3s ease;
+  transform-origin: center;
 }
 
-/* ── Tablet (≤ 1024px) ── */
+/* Animate to X when open */
+.nav-items.open .nav-toggle span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+  background: #ffd400;
+}
+
+.nav-items.open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-items.open .nav-toggle span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+  background: #ffd400;
+}
+
+/* =========================================
+   TABLET  (≤ 1024px)
+========================================= */
 @media (max-width: 1024px) {
   .nav-items {
-    width: 90%;
-    padding: 16px 24px;
+    width: 94%;
+    padding: 12px 24px;
   }
 
   .nav-items .links-container {
-    gap: 24px;
-    margin-left: 4rem;
+    gap: 4px;
   }
 
-  .btn-container {
-    margin-left: 2rem;
-  }
-
-  .hire-btn {
-    font-size: 1.4rem;
-    padding: 8px 16px;
+  .nav-items a {
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 }
 
-/* ── Large mobile / small tablet (≤ 768px) ── */
+/* =========================================
+   MOBILE  (≤ 768px)
+========================================= */
 @media (max-width: 768px) {
   .navbar {
-    padding-top: 8px;
+    padding: 10px 0;
   }
 
   .nav-items {
     width: 92%;
     padding: 14px 20px;
     flex-wrap: wrap;
-    border-radius: 8px;
+    border-radius: 12px;
+    align-items: center;
+  }
+
+  /* Remove corner dots on mobile */
+  .nav-items::before,
+  .nav-items::after {
+    display: none;
   }
 
   .nav-toggle {
     display: flex;
   }
 
-  /* Hide links + button by default on mobile */
+  /* Hide links and button by default */
   .nav-items .links-container,
   .btn-container {
     display: none;
     width: 100%;
-    margin: 0;
     flex: unset;
+    margin: 0;
   }
 
-  /* When the nav is open, show them */
+  /* Open state */
   .nav-items.open .links-container {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 4px;
     padding: 16px 0 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    margin-top: 12px;
+    border-top: 1px solid rgba(255, 212, 0, 0.12);
+    margin-top: 14px;
+  }
+
+  .nav-items.open .links-container a {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.9rem;
   }
 
   .nav-items.open .btn-container {
     display: flex;
     justify-content: flex-start;
-    padding-bottom: 8px;
-  }
-
-  .nav-items::after {
-    display: none;
+    padding: 8px 0 4px;
   }
 
   .hire-btn {
-    font-size: 1.1rem;
-    padding: 8px 18px;
-    margin-left: 0;
+    font-size: 0.82rem !important;
+    padding: 10px 20px;
   }
 }
 
-/* ── Small mobile (≤ 480px) ── */
+/* =========================================
+   SMALL MOBILE  (≤ 480px)
+========================================= */
 @media (max-width: 480px) {
   .nav-items {
     width: 95%;
@@ -189,19 +343,15 @@
   }
 
   .nav-items h1 {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
   }
 
-  .nav-items.open .links-container {
-    gap: 14px;
-  }
-
-  .nav-items a {
+  .nav-items.open .links-container a {
     font-size: 0.85rem;
   }
 
   .hire-btn {
-    font-size: 1rem;
-    padding: 7px 14px;
+    padding: 9px 16px;
   }
 }

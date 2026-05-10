@@ -13,6 +13,7 @@ import Contact from './contact';
 import Footer from './footer';
 import Categorypage from './categorypage'; 
 import VideoPlayer from "./videoplayer";
+import Message from "./message";
 
 
 function App() {
@@ -46,13 +47,12 @@ function App() {
         {/* ABOUT PAGE */}
         <Route path="/about" element={<About />} />
 
-        {/* ✅ CATEGORY PAGE (THIS WAS MISSING) */}
+      
         <Route path="/category/:type" element={<Categorypage />} />
         <Route path="/player" element={<VideoPlayer />} />
+        <Route path="/message-sent" element={<Message />} />
 
       </Routes>
-
-      {/* Keep footer outside so it shows everywhere */}
       
     </Router>
   );

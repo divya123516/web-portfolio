@@ -1,164 +1,147 @@
+:root {
+  --primary-accent: #00ff78;
+  --bg-dark: #000000;
+  --card-bg: #111111;
+  --transition-speed: 0.35s;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Full Screen Page */
 body {
-  background: #000;
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
+  background: var(--bg-dark);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #fff;
+  line-height: 1.6;
+ 
+  padding: 40px 0; /* Added breathing room at top/bottom */
 }
 
-/* Grid Layout */
+/* Grid Layout - More flexible width */
 .video-grid {
-  width: 60vw;
-  height: auto;
-
-
+  width: 90%;
+  max-width: 1200px; /* Limits width on ultra-wide screens */
+  margin: 0 auto;
   display: grid;
-
-  grid-template-columns: repeat(3, minmax(280px, 1fr));
-
-  gap: 35px;
-
-  background:
-    radial-gradient(
-      circle at bottom left,
-      rgba(0, 255, 120, 0.12),
-      transparent 25%
-    ),
-    #000;
-
-  position: relative;
-
-  left: 50%;
-  transform: translateX(-50%);
+  
+  /* Responsive grid using auto-fit */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  
+  background: radial-gradient(
+    circle at bottom left,
+    rgba(0, 255, 120, 0.08),
+    transparent 40%
+  );
+  
+  padding: 20px;
+  border-radius: 30px;
 }
 
 /* Video Card */
 .video-card {
   position: relative;
 
-  overflow: hidden;
-
   border-radius: 24px;
-
   cursor: pointer;
-
-  transition: all 0.35s ease;
-
-  background: #111;
+  transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow var(--transition-speed) ease;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 /* Hover Animation */
 .video-card:hover {
-  transform: translateY(-8px) scale(1.02);
-
-  box-shadow:
-    0 0 25px rgba(0,255,120,0.18),
-    0 0 50px rgba(0,255,120,0.08);
+  transform: translateY(-10px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(0, 255, 120, 0.15);
+  border-color: rgba(0, 255, 120, 0.3);
 }
 
 /* Thumbnail */
 .video-card img {
   width: 100%;
-  height: 420px;
-
+  height: 400px; /* Fixed height for consistency */
   object-fit: cover;
-
   display: block;
+  transition: transform 0.5s ease;
+}
 
-  border-radius: 24px;
+.video-card:hover img {
+  transform: scale(1.05);
 }
 
 /* Dark Overlay */
 .video-card::after {
   content: "";
-
   position: absolute;
   inset: 0;
-
-  background: rgba(0,0,0,0.25);
-
-  opacity: 0;
-
-  transition: 0.3s ease;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+  opacity: 0.6; /* Slight permanent overlay for depth */
+  transition: opacity var(--transition-speed) ease;
+  z-index: 1;
 }
 
 .video-card:hover::after {
-  opacity: 1;
+  opacity: 0.8;
 }
 
 /* Play Button */
 .play-btn {
   position: absolute;
-
   top: 50%;
   left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  width: 75px;
-  height: 75px;
-
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-
-  background: rgba(255,255,255,0.15);
-
-  backdrop-filter: blur(8px);
-
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   display: flex;
   justify-content: center;
   align-items: center;
-
-  font-size: 32px;
+  font-size: 28px;
   color: white;
-
   opacity: 0;
-
   z-index: 2;
-
-  transition: all 0.3s ease;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
 }
 
-/* Show Play Button on Hover */
 .video-card:hover .play-btn {
   opacity: 1;
-
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-
+/* Tablet & Mobile Adjustments */
+@media (max-width: 768px) {
   .video-grid {
-    padding: 30px;
-    gap: 25px;
+    width: 95%;
+    gap: 20px;
+    padding: 10px;
   }
-
+  
   .video-card img {
-    height: 360px;
+    height: 300px;
   }
 }
 
-@media (max-width: 600px) {
-
-  .video-grid {
-    padding: 20px;
-
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 480px) {
   .video-card img {
-    height: auto;
+    height: 250px;
   }
-
+  
   .play-btn {
-    width: 65px;
-    height: 65px;
-
-    font-size: 28px;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    opacity: 1; /* Always show play button on tiny mobile screens */
+    transform: translate(-50%, -50%) scale(1);
   }
 }

@@ -1,8 +1,20 @@
 import './navbar.css';
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
 
 const Navbar = () => {
+
+   useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      easing: "ease-out-cubic",
+      once: true,
+    });
+  }, []);
+  
   return (
-    <div className='navbar'>
+    <div className='navbar' data-aos="fade-bottom">
       <div className='nav-items'>
         <h1>I PLUS PORTFOLIO</h1>
 

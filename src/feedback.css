@@ -11,7 +11,7 @@
   color: #fff;
   width: 100%;
   box-sizing: border-box; /* Ensures padding doesn't add to width */
-  overflow-x: hidden; /* Prevents horizontal scroll */
+
 }
 
 .cr-container {

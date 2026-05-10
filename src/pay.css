@@ -24,7 +24,6 @@
 html,
 body {
   width: 100%;
-  overflow-x: hidden;
 
   background: var(--bg);
   color: var(--text);
@@ -60,7 +59,6 @@ body {
 
   position: relative;
 
-  overflow: hidden;
 }
 
 /* =========================================
@@ -183,7 +181,6 @@ body {
 
   padding: 45px 32px;
 
-  overflow: hidden;
 
   transition:
     transform 0.35s ease,
