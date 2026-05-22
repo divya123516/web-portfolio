@@ -1,11 +1,33 @@
+:root {
+    --accent-yellow: #e5cf16;
+    --footer-bg: #131111;
+    --footer-text: #ffffff;
+    --footer-muted: #d0c774;
+    --footer-secondary: rgb(188, 179, 179);
+    --footer-border: #2a2a2a;
+    --footer-title: var(--accent-yellow);
+    --footer-hover-text: #ffffff;
+    --footer-logo: #e5cf16;
+    --footer-bottom-text: #e5cf16;
+}
 
+[data-theme="light"] {
+    --footer-bg: #ffffff;
+    --footer-text: #000000;
+    --footer-muted: #333333;
+    --footer-secondary: #444444;
+    --footer-border: #000000;
+    --footer-hover-text: #000000;
+    --accent-yellow: #a67c00;
+    --footer-logo: var(--accent-yellow);
+    --footer-bottom-text: var(--accent-yellow);
+}
 
 .main-footer {
-    background-color: #131111;
-    padding: 3rem;
-    border-top: 1px solid var(--border-dark);
+    background-color: var(--footer-bg);
+    padding-top: 3rem;
+    border-top: 1px solid var(--footer-border);
     position: relative;
-
 }
 
 .footer-container {
@@ -15,11 +37,11 @@
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 40px;
     background-color: transparent;
-
 }
 
 .footer-brand {
     background-color: transparent;
+
 }
 
 /* Brand Section Styling */
@@ -27,26 +49,23 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: 2rem;
     letter-spacing: 2px;
-    color: var(--accent-yellow);
+    color: var(--footer-logo);
     margin-bottom: 20px;
     background-color: transparent;
-     color: #e5cf16;
-    
 }
 
 .footer-logo span {
-     color: #e5cf16;
+    color: var(--accent-yellow);
     background-color: transparent;
-    
 }
 
 .brand-text {
-    color: var(--text-muted);
+    color: var(--footer-muted);
     font-size: 0.9rem;
     max-width: 300px;
     margin-bottom: 25px;
     background-color: transparent;
-    
+    font-family: 'Courier New', Courier, monospace;
 }
 
 .social-icons {
@@ -80,12 +99,10 @@
 .footer-links h3 {
     font-size: 0.8rem;
     letter-spacing: 2px;
-    color: var(--accent-yellow);
+    color: var(--footer-title);
     margin-bottom: 25px;
     font-weight: 700;
     background-color: transparent;
-     color: #e5cf16;
-    
 }
 
 .footer-links ul {
@@ -100,20 +117,20 @@
 
 .footer-links ul li a {
     text-decoration: none;
-    color: var(--text-muted);
+    color: var(--footer-secondary);
     font-size: 0.9rem;
     transition: 0.3s;
     background-color: transparent;
 }
 
 .footer-links ul li a:hover {
-    color: white;
+    color: var(--footer-hover-text);
     padding-left: 5px;
 }
 
 /* Bottom Copyright Bar */
 .footer-bottom {
-    border-top: 1px solid var(--border-dark);
+    border-top: 1px solid var(--footer-border);
     padding: 30px 20px;
     position: relative;
     background-color: transparent;
@@ -125,17 +142,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-     color: #e5cf16;
+    color: var(--footer-bottom-text);
     font-size: 0.75rem;
     background-color: transparent;
 }
+
 .bottom-container p {
     background-color: transparent;
 }
+
 .highlight {
     color: var(--accent-yellow);
     background-color: transparent;
-    
 }
 
 /* Responsive Design */

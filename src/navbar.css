@@ -1,56 +1,256 @@
 /* =========================================
-   NAVBAR — Glass Futuristic Design
+   1. THEME VARIABLES
+========================================= */
+:root {
+  --primary-bg: rgba(10, 10, 8, 0.95);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+
+  --accent: #ffd400;
+  --accent-glow: rgba(255, 212, 0, 0.4);
+
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-inverse: #0a0a0a;
+
+  --border: rgba(255, 212, 0, 0.1);
+  --border-hover: rgba(255, 212, 0, 0.2);
+
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  --transition-slow: 0.3s ease;
+  --transition-fast: 0.25s ease;
+}
+
+[data-theme="light"] {
+  --primary-bg: rgba(255, 255, 255, 0.98);
+  --glass-bg: rgba(0, 0, 0, 0.05);
+
+  --accent: #fbbf24;
+  --accent-glow: rgba(251, 191, 36, 0.25);
+
+  --text-main: #121212;
+  --text-muted: #4a4a4a;
+  --text-inverse: #ffffff;
+
+  --border: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.18);
+
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+/* =========================================
+   LIGHT THEME - PREMIUM MENU
 ========================================= */
 
+[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.65);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .nav-items {
+  background: rgba(255,255,255,0.45);
+
+  border: 1px solid rgba(0,0,0,0.08);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    0 8px 34px rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .nav-items a {
+  color: rgba(0,0,0,0.65);
+}
+
+[data-theme="light"] .nav-items a:hover {
+  color: #111;
+
+  background: rgba(0,0,0,0.04);
+}
+
+[data-theme="light"] .theme-btn:hover,
+[data-theme="light"] .nav-toggle:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+[data-theme="light"] .nav-toggle span {
+  background: rgba(0,0,0,0.7);
+}
+
+/* =========================================
+   LIGHT THEME MOBILE MENU
+========================================= */
+
+[data-theme="light"] .mobile-dropdown {
+  background: rgba(255,255,255,0.72);
+
+  border: 1px solid rgba(0,0,0,0.08);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.4),
+    0 20px 60px rgba(0,0,0,0.08),
+    0 0 40px rgba(251,191,36,0.08);
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+[data-theme="light"] .mobile-dropdown::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.7),
+      rgba(255,255,255,0.18)
+    );
+}
+
+/* =========================================
+   LIGHT THEME MOBILE LINKS
+========================================= */
+
+[data-theme="light"] .mobile-dropdown a {
+  color: rgba(0,0,0,0.72);
+
+  background: rgba(255,255,255,0.42);
+
+  border: 1px solid rgba(0,0,0,0.05);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .mobile-dropdown a:hover {
+  color: #111;
+
+  background: rgba(251,191,36,0.14);
+
+  border-color: rgba(251,191,36,0.28);
+}
+
+[data-theme="light"] .link-number {
+  background: rgba(251,191,36,0.14);
+
+  color: #d97706;
+}
+
+/* =========================================
+   LIGHT THEME PAGE BLUR
+========================================= */
+
+[data-theme="light"].menu-open::before,
+[data-theme="light"] body.menu-open::before {
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+/* =========================================
+   2. GLOBAL
+========================================= */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   3. NAVBAR
+========================================= */
 .navbar {
   display: flex;
   justify-content: center;
-  z-index: 1000;
-  padding-bottom: 0.5rem;
-  background: rgba(10, 10, 8, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 212, 0, 0.08);
-  box-shadow:
-    0 4px 0 rgba(240, 239, 239, 0.12),
-    0 8px 32px rgba(0, 0, 0, 0.4);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+
+  z-index: 1001;
+
+  background: rgba(10, 10, 10, 0.18);
+ isolation: isolate;        /* ← add this */
+  transform: translateZ(0); 
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 28px var(--shadow);
+
+  transition:
+    background var(--transition-slow),
+    box-shadow var(--transition-slow);
 }
 
+/* Use a pseudo-element for a more reliable backdrop-filter in built/stacking contexts */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(10, 10, 10, 0.18);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+}
 
-/* =========================================
-   NAV INNER CONTAINER
-========================================= */
+.nav-items {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light theme pseudo-element override */
+[data-theme="light"] .navbar::before {
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
 .nav-items {
   display: flex;
   align-items: center;
-  width: 92%;
-  max-width: 1300px;
-  padding: 12px 32px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 212, 0, 0.1);
-  border-radius: 14px;
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  padding: 16px 34px;
+
   position: relative;
-  /* Inner glass card */
+
+  background: rgba(255,255,255,0.02);
+
+  border: 1px solid var(--border);
+
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 4px 24px rgba(0, 0, 0, 0.3);
-  transition: border-color 0.3s ease;
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 8px 34px var(--shadow);
+
+  transition: all var(--transition-slow);
 }
 
 .nav-items:hover {
-  border-color: rgba(255, 212, 0, 0.2);
+  border-color: var(--border-hover);
 }
 
-/* Corner accent dots */
+/* =========================================
+   4. DECORATION DOTS
+========================================= */
 .nav-items::before,
 .nav-items::after {
   content: "";
+
   position: absolute;
+
   width: 5px;
   height: 5px;
+
   border-radius: 50%;
-  background: rgba(255, 212, 0, 0.5);
+
+  background: var(--accent);
+
+  opacity: 0.5;
 }
 
 .nav-items::before {
@@ -64,230 +264,388 @@
 }
 
 /* =========================================
-   LOGO / BRAND
+   5. LOGO
 ========================================= */
 .nav-items h1 {
   flex: 1;
+
+  margin: 0;
+
+  color: var(--accent);
+
   font-size: 1rem;
   font-weight: 900;
-  color: #ffd400;
-  margin: 0;
+
   white-space: nowrap;
-  background: transparent;
+
   letter-spacing: 2px;
   text-transform: uppercase;
-  /* Gold text glow */
-  text-shadow: 0 0 20px rgba(255, 212, 0, 0.4);
-  transition: text-shadow 0.3s ease;
+
+  text-shadow: 0 0 20px var(--accent-glow);
+
+  transition: text-shadow var(--transition-slow);
 }
 
 .nav-items h1:hover {
-  text-shadow: 0 0 30px rgba(255, 212, 0, 0.7);
+  text-shadow: 0 0 30px var(--accent);
 }
 
 /* =========================================
-   LINKS
+   6. DESKTOP LINKS
 ========================================= */
 .nav-items .links-container {
   display: flex;
   align-items: center;
   justify-content: center;
+
   flex: 2;
-  gap: 6px;
-  background: transparent;
+
+  gap: 4px;
 }
 
 .nav-items a {
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: transparent;
   position: relative;
-  transition: color 0.25s ease, background 0.25s ease;
+
+  text-decoration: none;
+
+  color: var(--text-muted);
+
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  letter-spacing: 0.8px;
+
+  padding: 10px 18px;
+
+  border-radius: 12px;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
 }
 
-/* Animated underline */
 .nav-items a::after {
   content: "";
+
   position: absolute;
-  bottom: 3px;
+
+  bottom: 4px;
   left: 50%;
+
   transform: translateX(-50%);
+
   width: 0%;
-  height: 1.5px;
-  background: #ffd400;
+  height: 2px;
+
+  background: var(--accent);
+
   border-radius: 2px;
+
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-items a:hover {
-  color: #ffffff;
-  background: rgba(255, 212, 0, 0.07);
+  color: var(--text-main);
+
+  background: rgba(255,255,255,0.06);
+
+  transform: translateY(-1px);
 }
 
 .nav-items a:hover::after {
-  width: 60%;
-}
-
-/* Active link */
-.nav-items a.active {
-  color: #ffd400;
-  background: rgba(255, 212, 0, 0.1);
-}
-
-.nav-items a.active::after {
-  width: 60%;
+  width: 70%;
 }
 
 /* =========================================
-   CTA BUTTON CONTAINER
+   7. BUTTONS
 ========================================= */
 .btn-container {
   flex: 1;
+
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  background: transparent;
+
+  gap: 8px;
 }
 
-/* =========================================
-   HIRE BUTTON
-========================================= */
-.hire-btn {
-  color: #0a0a0a !important;
-  background: #ffd400;
-  padding: 10px 22px;
+.theme-btn {
+  display: flex;
+  align-items: center;
+
+  padding: 6px;
+
+  background: none;
+  border: none;
+
   border-radius: 8px;
-  font-size: 0.82rem !important;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow:
-    0 0 0 0 rgba(255, 212, 0, 0),
-    0 4px 14px rgba(255, 212, 0, 0.3);
+
+  cursor: pointer;
+
+  font-size: 1.2rem;
+
+  transition: background var(--transition-fast);
 }
 
-/* Shine sweep on hover */
-.hire-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: left 0.5s ease;
+.theme-btn:hover {
+  background: rgba(255,255,255,0.08);
 }
 
-.hire-btn:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 20px rgba(255, 212, 0, 0.5),
-    0 8px 24px rgba(255, 212, 0, 0.25);
+[data-theme="light"] .sun {
+  display: none;
 }
 
-.hire-btn:hover::before {
-  left: 130%;
-}
-
-.hire-btn:active {
-  transform: translateY(0px);
+:root:not([data-theme="light"]) .moon {
+  display: none;
 }
 
 /* =========================================
-   HAMBURGER TOGGLE
+   8. HAMBURGER
 ========================================= */
 .nav-toggle {
   display: none;
   flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 17px;
-  cursor: pointer;
-  background: transparent;
+
+  gap: 5px;
+
+  padding: 6px;
+
+  background: none;
   border: none;
-  padding: 0;
-  margin-left: auto;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: background var(--transition-fast);
+}
+
+.nav-toggle:hover {
+  background: rgba(255,255,255,0.08);
 }
 
 .nav-toggle span {
   display: block;
-  height: 2px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.7);
+
+  width: 24px;
+  height: 2.5px;
+
+  background: var(--text-muted);
+
   border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
+
+  transition: all var(--transition-slow);
 }
 
-/* Animate to X when open */
+/* Hamburger -> X */
 .nav-items.open .nav-toggle span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
-  background: #ffd400;
+  transform: rotate(45deg) translate(5px, 5px);
+  background: var(--accent);
 }
 
 .nav-items.open .nav-toggle span:nth-child(2) {
   opacity: 0;
-  transform: scaleX(0);
 }
 
 .nav-items.open .nav-toggle span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
-  background: #ffd400;
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: var(--accent);
 }
 
 /* =========================================
-   TABLET  (≤ 1024px)
+   9. PREMIUM FLOATING MOBILE MENU
 ========================================= */
-@media (max-width: 1024px) {
+.mobile-dropdown {
+  position: fixed;
+
+  top: 95px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: calc(100% - 36px);
+  max-width: 620px;
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  background: rgba(18,18,18,0.72);
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+
+  border: 1px solid rgba(255,212,0,0.1);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 20px 60px rgba(0,0,0,0.45),
+    0 0 40px rgba(255,212,0,0.06);
+
+  z-index: 999;
+
+  animation: menuFade 0.25s ease;
+}
+
+/* glass shine */
+.mobile-dropdown::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.05),
+      rgba(255,255,255,0.01)
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   10. MOBILE LINKS
+========================================= */
+.mobile-dropdown a {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  width: 100%;
+
+  padding: 18px 20px;
+
+  border-radius: 18px;
+
+  text-decoration: none;
+
+  color: var(--text-muted);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  background: rgba(255,255,255,0.025);
+
+  border: 1px solid transparent;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.mobile-dropdown a:hover {
+  color: var(--accent);
+
+  background: rgba(255,212,0,0.06);
+
+  border-color: rgba(255,212,0,0.16);
+
+  transform: translateX(5px);
+}
+
+.link-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: rgba(255,212,0,0.08);
+
+  color: var(--accent);
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   11. BACKGROUND WEBSITE BLUR
+========================================= */
+body.menu-open::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  background: rgba(0,0,0,0.08);
+
+  z-index: 998;
+}
+
+/* =========================================
+   12. ANIMATIONS
+========================================= */
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menuFade {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* =========================================
+   13. BODY LOCK
+========================================= */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* =========================================
+   14. RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+
   .nav-items {
-    width: 94%;
-    padding: 12px 24px;
+    padding: 14px 20px;
   }
 
   .nav-items .links-container {
-    gap: 4px;
-  }
-
-  .nav-items a {
-    padding: 6px 10px;
-    font-size: 0.8rem;
-  }
-}
-
-/* =========================================
-   MOBILE  (≤ 768px)
-========================================= */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 10px 0;
-  }
-
-  .nav-items {
-    width: 92%;
-    padding: 14px 20px;
-    flex-wrap: wrap;
-    border-radius: 12px;
-    align-items: center;
-  }
-
-  /* Remove corner dots on mobile */
-  .nav-items::before,
-  .nav-items::after {
     display: none;
   }
 
@@ -295,63 +653,13 @@
     display: flex;
   }
 
-  /* Hide links and button by default */
-  .nav-items .links-container,
-  .btn-container {
-    display: none;
-    width: 100%;
-    flex: unset;
-    margin: 0;
+  .mobile-dropdown {
+    top: 85px;
+    width: calc(100% - 24px);
+    padding: 18px;
   }
 
-  /* Open state */
-  .nav-items.open .links-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 16px 0 8px;
-    border-top: 1px solid rgba(255, 212, 0, 0.12);
-    margin-top: 14px;
-  }
-
-  .nav-items.open .links-container a {
-    width: 100%;
-    padding: 10px 14px;
-    font-size: 0.9rem;
-  }
-
-  .nav-items.open .btn-container {
-    display: flex;
-    justify-content: flex-start;
-    padding: 8px 0 4px;
-  }
-
-  .hire-btn {
-    font-size: 0.82rem !important;
-    padding: 10px 20px;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE  (≤ 480px)
-========================================= */
-@media (max-width: 480px) {
-  .nav-items {
-    width: 95%;
-    padding: 12px 16px;
-  }
-
-  .nav-items h1 {
-    font-size: 0.88rem;
-    letter-spacing: 1.5px;
-  }
-
-  .nav-items.open .links-container a {
-    font-size: 0.85rem;
-  }
-
-  .hire-btn {
-    padding: 9px 16px;
+  .mobile-dropdown a {
+    padding: 16px 18px;
   }
 }

@@ -5,6 +5,29 @@
     --border-color: #2a2a2a;
     --input-bg: #151515;
     --bg-dark: #0a0a0a;
+    --text-white: #ffffff;
+    --text-black: #000000;
+    --form-bg: #111111;
+    --form-border: var(--border-color);
+    --focus-bg: #1a1a1a;
+    --form-footer: #666666;
+    --icon-bg: #151515;
+    --label-color: var(--accent-color); /* Default to accent color */
+}
+
+[data-theme="light"] {
+    --text-dim: #666666;
+    --border-color: #cccccc;
+    --input-bg: #f8f9fa;
+    --bg-dark: #ffffff;
+    --text-white: #000000;
+    --text-black: #ffffff;
+    --form-bg: #f8f9fa;
+    --form-border: #000000;
+    --focus-bg: #ffffff;
+    --form-footer: #333333;
+    --icon-bg: #f8f9fa;
+    --label-color: #1a1a1a; /* Much darker color for labels in light theme */
 }
 
 /* --- Layout --- */
@@ -83,7 +106,7 @@
     height: 54px;
     /* FIX: added flex-shrink:0 so icon never squishes on small screens */
     flex-shrink: 0;
-    background: #151515;
+    background: var(--icon-bg);
     border: 1px solid var(--border-color);
     display: flex;
     justify-content: center;
@@ -97,7 +120,7 @@
 .info-item:hover .icon-box {
     border-color: var(--accent-color);
     background: var(--accent-color);
-    color: black;
+    color: var(--text-black);
     transform: rotate(-10deg) scale(1.1);
 }
 
@@ -113,7 +136,7 @@
 
 .info-item p,
 .info-item a {
-    color: white;
+    color: var(--text-white);
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;
@@ -128,10 +151,11 @@
 
 /* RIGHT SIDE: Form */
 .contact-form-container {
-    background: #111;
+    background: var(--form-bg);
     padding: clamp(25px, 5vw, 50px);
     border-radius: 20px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--form-border);
+    margin-top: 5rem;
 }
 
 .form-row {
@@ -152,7 +176,7 @@
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: var(--accent-color);
+    color: var(--label-color);
     margin-bottom: 10px;
     letter-spacing: 1px;
 }
@@ -164,7 +188,7 @@ textarea {
     background: var(--input-bg);
     border: 1px solid var(--border-color);
     padding: 16px;
-    color: white;
+    color: var(--text-white);
     font-family: inherit;
     border-radius: 8px;
     outline: none;
@@ -178,13 +202,13 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--accent-color);
-    background: #1a1a1a;
+    background: var(--focus-bg);
 }
 
 /* FIX: select options were inheriting wrong background on some browsers */
 select option {
-    background: #1a1a1a;
-    color: white;
+    background: var(--focus-bg);
+    color: var(--text-white);
 }
 
 textarea {
@@ -197,7 +221,7 @@ textarea {
 /* THE EPIC BUTTON */
 .submit-btn {
     background-color: var(--accent-color);
-    color: black;
+    color: var(--text-black);
     border: none;
     padding: 20px 40px;
     font-size: 1rem;
@@ -224,7 +248,7 @@ textarea {
 
 .form-footer {
     font-size: 12px;
-    color: #666;
+    color: var(--form-footer);
     margin-top: 20px;
     text-align: center;
 }

@@ -3,12 +3,39 @@
 ========================================= */
 
 :root {
-  --yellow: #ffcc00;
+  --yellow: #cea810;
+  --yellow-rgb: 255, 204, 0;
   --bg: #0f0f0f;
   --surface: #161616;
   --surface-light: #1d1d1d;
   --text: #f5f5f5;
   --muted: #8b8b8b;
+  --text-alt: #c9c9c9;
+  --card-border: rgba(255,255,255,0.08);
+  --glow: rgba(var(--yellow-rgb), 0.08);
+  --hover-border: rgba(var(--yellow-rgb), 0.4);
+  --hover-shadow: rgba(var(--yellow-rgb), 0.08);
+  --security-from: #151515;
+  --security-to: #0f0f0f;
+  --security-border: rgba(var(--yellow-rgb), 0.08);
+  --fab-text: black;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-light: #ededed;
+  --text: #000000;
+  --muted: #555555;
+  --text-alt: #333333;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --glow: rgba(var(--yellow-rgb), 0.08);
+  --hover-border: rgba(var(--yellow-rgb), 0.4);
+  --hover-shadow: rgba(var(--yellow-rgb), 0.08);
+  --security-from: #f0f0f0;
+  --security-to: #e8e8e8;
+  --security-border: rgba(var(--yellow-rgb), 0.08);
+  --fab-text: black;
 }
 
 /* =========================================
@@ -125,7 +152,7 @@ body {
 
   margin-bottom: 22px;
 
-  color: white;
+  color: var(--text);
 }
 
 .pmt-accent {
@@ -171,11 +198,11 @@ body {
   background:
     linear-gradient(
       145deg,
-      #171717,
-      #111111
+      var(--surface),
+      var(--surface-light)
     );
 
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--card-border);
 
   border-radius: 24px;
 
@@ -202,7 +229,7 @@ body {
   background:
     radial-gradient(
       circle at top right,
-      rgba(255,204,0,0.08),
+      var(--glow),
       transparent 35%
     );
 
@@ -218,12 +245,11 @@ body {
     translateY(-10px)
     scale(1.02);
 
-  border-color:
-    rgba(255,204,0,0.4);
+  border-color: var(--hover-border);
 
   box-shadow:
     0 20px 50px rgba(0,0,0,0.5),
-    0 0 35px rgba(255,204,0,0.08);
+    0 0 35px var(--hover-shadow);
 }
 
 .pmt-card-item:hover::before {
@@ -260,7 +286,7 @@ body {
 /* Text */
 
 .pmt-card-text {
-  color: #8a8a8a;
+  color: var(--muted);
 
   font-size: 0.95rem;
   line-height: 1.7;
@@ -272,7 +298,7 @@ body {
 }
 
 .pmt-card-item:hover .pmt-card-text {
-  color: #c9c9c9;
+  color: var(--text-alt);
 }
 
 /* =========================================
@@ -291,12 +317,11 @@ body {
   background:
     linear-gradient(
       145deg,
-      #151515,
-      #0f0f0f
+      var(--security-from),
+      var(--security-to)
     );
 
-  border:
-    1px solid rgba(255,204,0,0.08);
+  border: 1px solid var(--security-border);
 
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.03);
@@ -334,7 +359,7 @@ body {
   border-radius: 50%;
 
   background: var(--yellow);
-  color: black;
+  color: var(--fab-text);
 
   display: flex;
   align-items: center;
@@ -368,7 +393,7 @@ body {
 ========================================= */
 
 .pmt-color-gold {
-  color: #ffcc00;
+  color: var(--yellow);
 }
 
 .pmt-color-blue {
@@ -376,7 +401,7 @@ body {
 }
 
 .pmt-color-white {
-  color: #ffffff;
+  color: var(--text);
 }
 
 /* =========================================

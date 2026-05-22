@@ -71,9 +71,7 @@ const Pay = () => {
     </div>
 
 
-    <div className="pmt-fab-button">
-        <i className="fa-solid fa-plus"></i>
-    </div>
+   
 </section>
         );
 }

@@ -26,12 +26,7 @@ const Hero = () => {
 
      
       <div className="hero-content">
-
-        <div className="badge">
-          <span className="badge-dot"></span>
-          New Era 2025
-        </div>
-
+        
         <div className="title-wrap">
           <div className="title">
             <span className="t-white">Design</span>

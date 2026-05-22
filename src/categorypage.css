@@ -5,6 +5,12 @@
   --transition-speed: 0.35s;
 }
 
+[data-theme="light"] {
+  --primary-accent: #1a1a1a;
+  --bg-dark: #ffffff;
+  --card-bg: #f8f9fa;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -16,90 +22,166 @@ body {
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
   color: #fff;
   line-height: 1.6;
- 
-  padding: 40px 0; /* Added breathing room at top/bottom */
+  padding: 40px 0;
 }
 
-/* Grid Layout - More flexible width */
+/* Grid Layout */
 .video-grid {
-  width: 90%;
-  max-width: 1200px; /* Limits width on ultra-wide screens */
+
+  max-width: 1300px;
   margin: 0 auto;
   display: grid;
-  
-  /* Responsive grid using auto-fit */
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
-  
   background: radial-gradient(
     circle at bottom left,
     rgba(0, 255, 120, 0.08),
     transparent 40%
   );
-  
-  padding: 20px;
+  padding-top: 3rem;
   border-radius: 30px;
 }
 
-/* Video Card */
+/* =========================================
+   VIDEO CARD
+========================================= */
 .video-card {
   position: relative;
-
+  overflow: hidden;
   border-radius: 24px;
   cursor: pointer;
-  transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-              box-shadow var(--transition-speed) ease;
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
 }
 
-/* Hover Animation */
+/* Lift + Glow */
 .video-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 
+  transform: translateY(-8px);
+  border-color: rgba(0, 255, 120, 0.5);
+  box-shadow:
     0 20px 40px rgba(0, 0, 0, 0.4),
-    0 0 20px rgba(0, 255, 120, 0.15);
-  border-color: rgba(0, 255, 120, 0.3);
+    0 0 0 1px rgba(0, 255, 120, 0.2),
+    0 0 30px rgba(0, 255, 120, 0.15);
 }
 
-/* Thumbnail */
-.video-card img {
-  width: 100%;
-  height: 400px; /* Fixed height for consistency */
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
+/* Spinning border sweep */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
-.video-card:hover img {
-  transform: scale(1.05);
+.video-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0deg,
+    rgba(0, 255, 120, 0.6) 60deg,
+    transparent 120deg
+  );
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-/* Dark Overlay */
+.video-card:hover::before {
+  opacity: 1;
+  animation: borderSpin 2.5s linear infinite;
+}
+
+@keyframes borderSpin {
+  to { --angle: 360deg; }
+}
+
+/* Inner mask behind spinning border */
 .video-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
-  opacity: 0.6; /* Slight permanent overlay for depth */
-  transition: opacity var(--transition-speed) ease;
+  inset: 1px;
+  border-radius: 23px;
+  background: var(--card-bg);
+  z-index: 0;
+}
+
+/* =========================================
+   THUMBNAIL
+========================================= */
+.video-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  position: relative;
   z-index: 1;
+  transition: transform 0.5s ease, filter 0.5s ease;
 }
 
-.video-card:hover::after {
-  opacity: 0.8;
+.video-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.75);
 }
 
-/* Play Button */
+/* =========================================
+   CATEGORY LABEL
+========================================= */
+.video-card-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(0, 255, 120, 0.15);
+  border: 1px solid rgba(0, 255, 120, 0.4);
+  color: #00ff78;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.video-card:hover .video-card-label {
+  background: rgba(0, 255, 120, 0.25);
+  border-color: rgba(0, 255, 120, 0.7);
+}
+
+/* =========================================
+   DARK OVERLAY
+========================================= */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 60%);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.video-card:hover .video-overlay {
+  opacity: 0.85;
+}
+
+/* =========================================
+   PLAY BUTTON
+========================================= */
 .play-btn {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.8);
+  transform: translate(-50%, -50%) scale(0.7);
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -109,39 +191,403 @@ body {
   font-size: 28px;
   color: white;
   opacity: 0;
-  z-index: 2;
-  transition: all var(--transition-speed) ease;
-  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 20px rgba(0, 255, 120, 0.2);
 }
 
 .video-card:hover .play-btn {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+  background: rgba(0, 255, 120, 0.2);
+  border-color: rgba(0, 255, 120, 0.5);
+  box-shadow: 0 0 30px rgba(0, 255, 120, 0.3);
 }
 
-/* Tablet & Mobile Adjustments */
+/* =========================================
+   LIGHTBOX
+========================================= */
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlayFadeIn 0.25s ease;
+  pointer-events: all; /* ← ensures all clicks are captured */
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.video-lightbox-inner {
+  position: relative;
+  width: 90%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(0, 255, 120, 0.15),
+    0 0 0 1px rgba(0, 255, 120, 0.2);
+  border: 1px solid rgba(0, 255, 120, 0.2);
+}
+
+.video-lightbox-inner iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.lightbox-close:hover {
+  border-color: #00ff78;
+  color: #00ff78;
+  background: rgba(0, 255, 120, 0.08);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 @media (max-width: 768px) {
   .video-grid {
     width: 95%;
     gap: 20px;
-    padding: 10px;
+    padding: 20px 10px; /* top padding restored */
   }
-  
+
   .video-card img {
     height: 300px;
+  }
+
+  .video-lightbox-inner {
+    width: 95%;
   }
 }
 
 @media (max-width: 480px) {
+  .category-page {
+    padding-top: 80px;
+  }
+
+  .video-grid {
+    padding-top: 1.5rem;
+  }
+
   .video-card img {
     height: 250px;
   }
-  
+
   .play-btn {
     width: 60px;
     height: 60px;
     font-size: 24px;
-    opacity: 1; /* Always show play button on tiny mobile screens */
+    opacity: 1;
     transform: translate(-50%, -50%) scale(1);
+  }
+
+  .lightbox-close {
+    top: -44px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}:root {
+  --primary-accent: #00ff78;
+  --bg-dark: #000000;
+  --card-bg: #111111;
+  --transition-speed: 0.35s;
+}
+
+[data-theme="light"] {
+  --primary-accent: #1a1a1a;
+  --bg-dark: #ffffff;
+  --card-bg: #f8f9fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-dark);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #fff;
+  line-height: 1.6;
+  padding: 40px 0;
+}
+
+/* Grid Layout */
+.video-grid {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  /* IMPORTANT */
+  margin-top: 110px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+  gap: 30px;
+
+  background: radial-gradient(
+    circle at bottom left,
+    rgba(0, 255, 120, 0.08),
+    transparent 40%
+  );
+
+  padding: 1px;
+  border-radius: 30px;
+}
+/* =========================================
+   VIDEO CARD
+========================================= */
+.video-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  cursor: pointer;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+}
+
+/* Lift + Glow */
+.video-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 255, 120, 0.5);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 255, 120, 0.2),
+    0 0 30px rgba(0, 255, 120, 0.15);
+}
+
+/* Spinning border sweep */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.video-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0deg,
+    rgba(0, 255, 120, 0.6) 60deg,
+    transparent 120deg
+  );
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.video-card:hover::before {
+  opacity: 1;
+  animation: borderSpin 2.5s linear infinite;
+}
+
+@keyframes borderSpin {
+  to { --angle: 360deg; }
+}
+
+/* Inner mask behind spinning border */
+.video-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 23px;
+  background: var(--card-bg);
+  z-index: 0;
+}
+
+/* =========================================
+   THUMBNAIL
+========================================= */
+.video-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.video-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.75);
+}
+
+/* =========================================
+   CATEGORY LABEL
+========================================= */
+.video-card:hover {
+  background: rgba(0, 255, 120, 0.25);
+  border-color: rgba(0, 255, 120, 0.7);
+}
+
+/* =========================================
+   DARK OVERLAY
+========================================= */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 60%);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.video-card:hover .video-overlay {
+  opacity: 0.85;
+}
+
+/* =========================================
+   PLAY BUTTON
+========================================= */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: white;
+  opacity: 0;
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 20px rgba(0, 255, 120, 0.2);
+}
+
+.video-card:hover .play-btn {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  background: rgba(0, 255, 120, 0.2);
+  border-color: rgba(0, 255, 120, 0.5);
+  box-shadow: 0 0 30px rgba(0, 255, 120, 0.3);
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlayFadeIn 0.25s ease;
+  pointer-events: all;
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.video-lightbox-inner {
+  position: relative;
+  width: 90%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(0, 255, 120, 0.15),
+    0 0 0 1px rgba(0, 255, 120, 0.2);
+  border: 1px solid rgba(0, 255, 120, 0.2);
+}
+
+.video-lightbox-inner iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.lightbox-close {
+  top: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  left: 50%;
+  top: 10%;
+  justify-content: center;
+  z-index: 2001; /* ← above everything */
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.lightbox-close:hover {
+  border-color: #00ff78;
+  color: #00ff78;
+  background: rgba(0, 255, 120, 0.15);
+}
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+  .video-grid {
+    width: 95%;
+    margin-top: 95px;
+    gap: 20px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-grid {
+    margin-top: 85px;
+    padding-top: 0;
   }
 }

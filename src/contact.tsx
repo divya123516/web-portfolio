@@ -1,17 +1,50 @@
 import { useNavigate } from "react-router-dom"; // 1. Import Navigate
+import { useState } from "react";
 import "./contact.css";
 
 const Contact = () => {
     const navigate = useNavigate(); // 2. Initialize the navigate function
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        service: "",
+        budget: "",
+        details: ""
+    });
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         
-        // Logic: Here is where you would normally send data to EmailJS or your backend.
-        // For now, we will simply jump to your success page.
+        // Create email message from form data
+        const recipientEmail = "divyaharyana860@gmail.com"; // Update this to your real email address
+        const subject = `New Project Inquiry from ${formData.name}`;
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\nService Needed: ${formData.service}\nBudget: ${formData.budget}\n\nProject Details:\n${formData.details}`;
+
+        const mailtoLink = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailtoLink;
         
-        console.log("Form submitted!");
-        navigate("/message-sent"); // 3. Redirect to the path you defined in App.tsx
+        console.log("Message opened in email client!");
+        
+        setFormData({
+            name: "",
+            email: "",
+            service: "",
+            budget: "",
+            details: ""
+        });
+        
+        setTimeout(() => {
+            navigate("/message-sent");
+        }, 500);
     };
      
     return ( 
@@ -60,23 +93,41 @@ const Contact = () => {
                 </div>
 
                 <div className="contact-form-container">
-                    {/* 4. Add onSubmit handler to the form */}
                     <form className="contact-form" onSubmit={handleSubmit}>
                         <div className="form-row">
                             <div className="input-group">
                                 <label>YOUR NAME</label>
-                                <input type="text" placeholder="John Smith" required />
+                                <input 
+                                    type="text" 
+                                    name="name"
+                                    placeholder="John Smith" 
+                                    value={formData.name}
+                                    onChange={handleInputChange}
+                                    required 
+                                />
                             </div>
                             <div className="input-group">
                                 <label>EMAIL ADDRESS</label>
-                                <input type="email" placeholder="john@example.com" required />
+                                <input 
+                                    type="email" 
+                                    name="email"
+                                    placeholder="john@example.com" 
+                                    value={formData.email}
+                                    onChange={handleInputChange}
+                                    required 
+                                />
                             </div>
                         </div>
 
                         <div className="form-row">
                             <div className="input-group">
                                 <label>SERVICE NEEDED</label>
-                                <select required>
+                                <select 
+                                    name="service"
+                                    value={formData.service}
+                                    onChange={handleInputChange}
+                                    required
+                                >
                                     <option value="">Select a service</option>
                                     <option>Video Editing</option>
                                     <option>Content Strategy</option>
@@ -84,7 +135,12 @@ const Contact = () => {
                             </div>
                             <div className="input-group">
                                 <label>BUDGET RANGE</label>
-                                <select required>
+                                <select 
+                                    name="budget"
+                                    value={formData.budget}
+                                    onChange={handleInputChange}
+                                    required
+                                >
                                     <option value="">Select budget</option>
                                     <option>$500 - $1000</option>
                                     <option>$1000+</option>
@@ -94,7 +150,13 @@ const Contact = () => {
 
                         <div className="input-group">
                             <label>PROJECT DETAILS</label>
-                            <textarea placeholder="Tell me about your project, timeline, platform, and any specific requirements..." required></textarea>
+                            <textarea 
+                                name="details"
+                                placeholder="Tell me about your project, timeline, platform, and any specific requirements..." 
+                                value={formData.details}
+                                onChange={handleInputChange}
+                                required
+                            ></textarea>
                         </div>
 
                         {/* 5. Changed from <a> to <button type="submit"> */}

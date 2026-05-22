@@ -1,12 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Mono&display=swap');
 
 :root {
+                                                                                                                                        /* DARK MODE (Default) */
     --bg-black: #050505;
     --card-bg: #0c0c0e;
-    --primary-yellow: #ffcc00; /* Your theme color */
+    --primary-yellow: #ffcc00;
     --text-white: #ffffff;
     --text-dim: #b0b0b0;
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-tag: rgba(255, 204, 0, 0.5);
+    --shadow-card: rgba(0, 0, 0, 0.8);
+    --shadow-btn: rgba(255, 204, 0, 0.3);
+    --bg-tag-hover: rgba(255, 204, 0, 0.1);
     --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme="light"] {
+    /* LIGHT MODE OVERRIDE */
+    --bg-black: #ffffff !important;
+    --card-bg: #f8f9fa;
+    --primary-yellow: #1a1a1a; /* Dark color for light theme visibility */
+    --text-white: #1a1a1a; /* Black text for light theme */
+    --text-dim: #5a5a5a; /* Darker dim text for better contrast */
+    --border-card: rgba(0, 0, 0, 0.1);
+    --border-tag: rgba(212, 167, 116, 0.5);
+    --shadow-card: rgba(0, 0, 0, 0.15);
+    --shadow-btn: rgba(212, 167, 116, 0.25);
+    --bg-tag-hover: rgba(212, 167, 116, 0.1);
 }
 
 /* --- Main Section Setup --- */
@@ -35,11 +55,12 @@
     margin-bottom: 20px;
     letter-spacing: -1.5px;
       background-color: transparent;
+      color: var(--text-white);
 }
 
 .header h1 span {
     color: var(--primary-yellow);
-    text-shadow: 0 0 30px rgba(255, 204, 0, 0.15);
+    text-shadow: 0 0 30px var(--shadow-btn);
       background-color: transparent;
 }
 
@@ -68,7 +89,7 @@
 .btn-main:hover {
     background: var(--primary-yellow);
     color: var(--bg-black);
-    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
+    box-shadow: 0 10px 30px var(--shadow-btn);
     transform: translateY(-3px);
 }
 
@@ -85,8 +106,8 @@
 
 /* --- 3D Card Styling --- */
 .card {
-    background: var(--card-bg);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg-black);
+    border: 1px solid var(--border-card);
     border-radius: 28px;
     padding: 20px;
     transition: var(--transition);
@@ -103,7 +124,7 @@
     /* 3D tilt effect */
     transform: rotateX(10deg) rotateY(-5deg) translateY(-15px);
     border-color: var(--primary-yellow);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 30px 60px var(--shadow-card);
 }
 
 /* --- Image Styling --- */
@@ -136,7 +157,7 @@
     font-family: 'Space Mono', monospace; /* The "Tech" look */
     font-size: 1.4rem;
     margin-bottom: 10px;
-    color: var(--text-white);
+    color: var(--primary-yellow);
     background: transparent;
 }
 
@@ -151,10 +172,10 @@
 /* --- Yellow Tag --- */
 .tag {
     display: inline-block;
-    border: 1px solid rgba(255, 204, 0, 0.5);
+    border: 1px solid var(--border-tag);
     padding: 7px 24px;
     border-radius: 40px;
-    color: var(--primary-yellow);
+    color: var(--text-white);
     font-size: 0.75rem;
     text-transform: uppercase;
     font-weight: 700;
@@ -174,7 +195,7 @@
   cursor: pointer;
 }
 .card:hover .tag {
-    background: rgba(255, 204, 0, 0.1);
+    background: var(--bg-tag-hover);
     border-color: var(--primary-yellow);
 }
 

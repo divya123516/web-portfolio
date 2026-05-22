@@ -1,14 +1,40 @@
-/* faq.css */
+/* feedback.css */
 
 :root {
+  /* Dark Theme (Default) */
   --primary-yellow: #f5c518;
+  --bg-section: #1c1b1b;
+  --text-white: #ffffff;
+  --text-light: #cccccc;
+  --text-muted: #888888;
+  --card-bg: #242424;
+  --card-border: #2a2a2a;
+  --card-shadow: rgba(245, 197, 24, 0.2);
+  --quote-icon: #333333;
+  --avatar-text: #111111;
+  --icon-glow: rgba(245, 197, 24, 0.5);
+}
+
+/* Light Theme Overrides */
+[data-theme="light"] {
+  --primary-yellow: #1a1a1a;
+  --bg-section: #ffffff;
+  --text-white: #000000;
+  --text-light: #333333;
+  --text-muted: #666666;
+  --card-bg: #f8f9fa;
+  --card-border: #e0e0e0;
+  --card-shadow: rgba(26, 26, 26, 0.15);
+  --quote-icon: #dddddd;
+  --avatar-text: #ffffff;
+  --icon-glow: rgba(26, 26, 26, 0.2);
 }
 
 .cr-section {
-  background-color: #1c1b1b;
+  background-color: var(--bg-section);
   padding: 80px 20px; /* Reduced side padding to prevent squishing */
   font-family: 'Inter', sans-serif;
-  color: #fff;
+  color: var(--text-white);
   width: 100%;
   box-sizing: border-box; /* Ensures padding doesn't add to width */
 
@@ -36,7 +62,7 @@
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #fff;
+  color: var(--text-white);
   margin-bottom: 60px;
   line-height: 1.1;
 }
@@ -68,8 +94,8 @@
 
 /* Card: Fixed the height issue */
 .cr-card {
-  background: #242424; /* Added a slightly lighter bg for depth */
-  border: 1px solid #2a2a2a;
+  background: var(--bg-section); /* Added a slightly lighter bg for depth */
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 30px;
   position: relative;
@@ -85,7 +111,7 @@
 .cr-card:hover {
   border-color: var(--primary-yellow);
   transform: translateY(-10px);
-  box-shadow: 0 10px 30px rgba(245, 197, 24, 0.2);
+  box-shadow: 0 10px 30px var(--card-shadow);
 }
 
 /* Quote Icon */
@@ -95,7 +121,7 @@
   top: 10px;
   right: 20px;
   font-size: 60px;
-  color: #333;
+  color: var(--quote-icon);
   font-family: Georgia, serif;
   line-height: 1;
   opacity: 0.5;
@@ -108,7 +134,7 @@
 }
 
 .cr-text {
-  color: #ccc;
+  color: var(--text-light);
   font-size: 15px;
   line-height: 1.6;
   flex-grow: 1; /* Pushes the user info to the bottom */
@@ -127,7 +153,7 @@
   height: 42px;
   border-radius: 50%;
   background-color: var(--primary-yellow);
-  color: #111;
+  color: var(--avatar-text);
   font-size: 13px;
   font-weight: 800;
   display: flex;
@@ -139,12 +165,12 @@
 .cr-name {
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-white);
   margin: 0;
 }
 
 .cr-role {
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
   margin: 0;
 }

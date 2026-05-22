@@ -1,8 +1,22 @@
 :root {
     --primary-yellow: #ffeb00;
+    --primary-yellow-border: rgba(255, 235, 0, 0.1);
+    --primary-yellow-ring: rgba(255, 235, 0, 0.4);
     --bg-black: #0a0a0a;
     --card-bg: rgba(20, 20, 20, 0.9);
+    --text-main: #ffffff;
     --text-gray: #a0a0a0;
+    --button-text: #000000;
+    --footer-text: #555555;
+}
+
+[data-theme="light"] {
+    --bg-black: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #000000;
+    --text-gray: #444444;
+    --button-text: #000000;
+    --footer-text: #555555;
 }
 
 .page-wrapper {
@@ -17,7 +31,7 @@
     justify-content: center;
     align-items: center;
     font-family: 'Inter', sans-serif;
-    color: white;
+    color: var(--text-main);
     position: relative;
 }
 
@@ -26,7 +40,7 @@
     max-width: 500px;
     padding: 60px 40px;
     background: var(--card-bg);
-    border: 1px solid rgba(255, 235, 0, 0.1);
+    border: 1px solid var(--primary-yellow-border);
     border-radius: 12px;
     text-align: center;
     backdrop-filter: blur(12px);
@@ -49,7 +63,7 @@
 .icon-circle {
     width: 70px;
     height: 70px;
-    border: 1px solid rgba(255, 235, 0, 0.4);
+    border: 1px solid var(--primary-yellow-ring);
     border-radius: 50%;
     margin: 0 auto 25px;
     display: flex;
@@ -94,7 +108,7 @@
 
 .go-back-btn {
     background-color: var(--primary-yellow);
-    color: #000;
+    color: var(--button-text);
     border: none;
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
@@ -114,7 +128,7 @@
 .footer-labels {
     margin-top: 40px;
     font-size: 0.6rem;
-    color: #555;
+    color: var(--footer-text);
     letter-spacing: 3px;
     text-transform: uppercase;
 }

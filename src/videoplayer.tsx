@@ -1,31 +1,31 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import "./videoplayer.css";
 
 const VideoPlayer = () => {
-  const location = useLocation();
+  const { videoId } = useParams<{ videoId: string }>();
   const navigate = useNavigate();
 
-  const video = location.state?.video;
+  const video = videoId ? decodeURIComponent(videoId) : null;
 
   return (
     <div className="player-container">
-
-      <button
-        className="back-btn"
-        onClick={() => navigate(-1)}
-      >
-        Back
+      <button className="back-btn" onClick={() => navigate(-1)}>
+        <span className="back-arrow">&#8592;</span>
+        <span className="back-text">Back</span>
       </button>
 
       <div className="video-wrapper">
-        <video
-          className="main-video"
-          src={video}
-          controls
-          autoPlay
-        />
+        {video ? (
+          <video
+            className="main-video"
+            src={video}
+            controls
+            autoPlay
+          />
+        ) : (
+          <p style={{ color: "#fff" }}>No video found.</p>
+        )}
       </div>
-
     </div>
   );
 };

@@ -16,11 +16,11 @@ import VideoPlayer from "./videoplayer";
 import Message from "./message";
 
 
+
 function App() {
   return (
     <Router>
-      
-
+       <Navbar />
       <Routes>
 
         {/* HOME PAGE */}
@@ -28,7 +28,7 @@ function App() {
           path="/" 
           element={
             <>
-              <Navbar />
+           
               <Hero />
               <About />
               <Services />
@@ -49,7 +49,7 @@ function App() {
 
       
         <Route path="/category/:type" element={<Categorypage />} />
-        <Route path="/player" element={<VideoPlayer />} />
+        <Route path="/player/:videoId" element={<VideoPlayer />} />
         <Route path="/message-sent" element={<Message />} />
 
       </Routes>

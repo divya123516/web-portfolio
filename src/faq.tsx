@@ -28,7 +28,7 @@ const Faq = () => {
                 How do I send you my footage?
                 <div className="icon"></div>
             </summary>
-            <div className="content">
+            <div className="content" data-aos="fade-up">
                 You can share footage via Google Drive, Dropbox, WeTransfer, or Frame.io. I accept all major video formats including MP4, MOV, AVI, R3D, and BRAW. For large files, I recommend WeTransfer or a shared Drive folder.
             </div>
         </details>

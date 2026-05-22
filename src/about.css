@@ -1,95 +1,124 @@
+/* =========================================
+   VARIABLES
+========================================= */
+:root {
+  /* DARK THEME (Default) */
+  --site-bg: #0d0c0a;
+  --text-white: #ffffff;      
+  --text-muted: #aaaaaa;      
+  --accent: #ffd400;
+  --accent-glow: rgba(255, 212, 0, 0.12);
+  --border-inline: #222222;
+  --glass-bg: transparent;
+  --shadow-main: rgba(0, 0, 0, 0.25);
+  --transition-fast: 0.3s ease;
+}
+
+[data-theme="light"] {
+  /* LIGHT THEME OVERRIDES - Forced with !important */
+  --site-bg: #ffffff !important;
+  --text-white: #000000 !important;   /* This FORCES black text */
+  --text-muted: #333333 !important;   /* Darker gray for contrast */
+  --accent: #8d7810 !important;            
+  --accent-glow: rgba(37, 99, 235, 0.1);
+  --border-inline: #dddddd;
+  --glass-bg: #f5f5f5;
+  --shadow-main: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
 .about {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  background-color: #000;
+  /* Use the variable for the background */
+  background-color: var(--site-bg) !important; 
   box-sizing: border-box;
   gap: 60px;
-  font-family: 20px;
-  scroll-margin-top: 80px; /* adjust based on navbar height */
-
+  scroll-margin-top: 80px; 
+  transition: background-color var(--transition-fast);
 }
 
-/* ── LEFT ── */
+/* ── LEFT SIDE ── */
 .about-left {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  text-align: center;
   align-items: center;
+  text-align: center;
+  gap: 24px;
 }
 
 .about-label {
-  color: #ffd400;
+  color: var(--accent);
   font-size: 0.9em;
   letter-spacing: 2px;
   font-weight: 500;
-  margin-top: 10px;
 }
+
 .edit-behind {
-  color: #ffffff;
+  /* This will now turn black in light mode */
+  color: var(--text-white); 
   font-size: 1.5em;
   letter-spacing: 2px;
   font-weight: 900;
-  margin-top: 10px;
 }
+
 .edit-behind span {
-  color: #ffd400;
+  color: var(--accent);
 }
 
 .edit-img {
   width: 100%;
   max-width: 460px;
   border-radius: 12px;
-
+  border: 1px solid var(--border-inline);
 }
 
 .img {
   width: 100%;
   height: 520px;
   object-fit: cover;
-  object-position: center;
   display: block;
   border-radius: 12px;
 }
 
-/* RIGHT SIDE */
+/* ── RIGHT SIDE ── */
 .about-right {
   width: 50%;
   padding: 80px;
 }
 
-/* LABEL */
 .label {
-  color: #ffd400;
+  color: var(--accent);
   font-size: 12px;
   letter-spacing: 2px;
   margin-bottom: 20px;
   display: inline-block;
 }
 
-/* TITLE */
 .about-right h1 {
   font-size: 40px;
   margin-bottom: 20px;
-  color: #ffffff;
+  /* This will now turn black in light mode */
+  color: var(--text-white); 
 }
 
 .about-right h1 span {
-  color: #ffd400;
+  color: var(--accent);
 }
 
-/* TEXT */
 .about-right p {
-  color: #aaa;
+  /* This will now turn dark gray in light mode */
+  color: var(--text-muted); 
   font-size: 14px;
   line-height: 1.6;
   margin-bottom: 15px;
 }
 
-/* SKILLS GRID */
+/* ── SKILLS GRID ── */
 .skills {
   margin-top: 30px;
   display: grid;
@@ -97,85 +126,54 @@
   gap: 15px;
 }
 
-
 .skills div {
-  border: 1px solid #222;
-  padding: 12px;
-  font-size: 13px;
-  color: #ddd;
+  border: 2px solid var(--border-inline);
+  padding: 16px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--glass-bg);
+  border-radius: 16px;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
 
+.skills div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 212, 0, 0.15), transparent);
+  transition: left 0.5s ease;
+}
 
+.skills div:hover::before {
+  left: 100%;
+}
 
-/* RESPONSIVE */
+.skills div:hover {
+  background-color: var(--accent);
+  color: var(--text-white); 
+  box-shadow: 0 12px 40px var(--accent-glow), 0 0 30px var(--accent-glow);
+  border-color: var(--accent);
+  transform: translateY(-6px) scale(1.05);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 @media (max-width: 900px) {
-  .about {
-    flex-direction: column;
-  }
-
-  .about-left,
-  .about-right {
-    width: 100%;
-  }
-
-  .about-right {
-    padding: 40px 20px;
-  }
-
-  .skills {
-    grid-template-columns: 1fr;
-  }
+  .about { flex-direction: column; }
+  .about-left, .about-right { width: 100%; }
+  .about-right { padding: 40px 20px; }
+  .skills { grid-template-columns: 1fr; }
 }
 
-/* ── Tablet (≤ 1024px) ── */
-@media (max-width: 1024px) {
-  .about {
-    padding: 50px 40px;
-    gap: 40px;
-  }
-
-  .img {
-    height: 440px;
-  }
-
-  .about-title {
-    font-size: 34px;
-  }
-}
-
-
-
-/* ── Tablet Portrait (≤ 768px) ── */
 @media (max-width: 768px) {
-  .about {
-    flex-direction: column;
-    padding: 50px 32px;
-    gap: 32px;
-  }
-
-  .about-left {
-    width: 100%;
-  }
-
-  .edit-img {
-    max-width: 100%;
-  }
-
-  .img {
-    height: 380px;
-  }
-
-  .about-right {
-    width: 100%;
-    padding-top: 0;
-  }
-
-  .about-title {
-    font-size: 30px;
-  }
-
-  .about-desc {
-    max-width: 100%;
-  }
+  .img { height: 380px; }
+  .about-right h1 { font-size: 30px; }
 }
-
